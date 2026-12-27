@@ -71,16 +71,16 @@ const isUser = (value:unknown):value is HNUser =>{
     (!("submitted" in value) || isNumberArray(value.submitted))
   );
 }
+export type FeedType = 'top' | 'new' |'best'
 
-
-export async function fetchTopStories():Promise<number[]> {
-  const response = await fetch(`${HN_API_BASE}/topstories.json`);
+export async function fetchFeedStories(type: FeedType):Promise<number[]> {
+  const response = await fetch(`${HN_API_BASE}/${type}stories.json`);
 
   if (!response.ok){
     throw new Error(`${response.status} ${response.statusText}`);
   }
 
-  const parsedResponse = await response.json()
+  const parsedResponse: unknown = await response.json()
 
   
 
@@ -92,32 +92,6 @@ export async function fetchTopStories():Promise<number[]> {
   
 }
 
-export async function fetchTopStoriesId(): Promise<HNItem|null>{
-  const ids = await fetchTopStories();
-  const id = ids[0];
-
-  if(id === undefined){
-    return null;
-  }
-
-  return fetchItem(id);
-}
-
-export async function fetchNewStories() {
-  const response = await fetch(`${HN_API_BASE}/newstories.json`);
-
-  if (!response.ok){
-    throw new Error(`${response.status} ${response.statusText}`);
-  }
-
-  const parsedResponse = await response.json()
-
-  if (!isNumberArray(parsedResponse)){
-    throw new Error('Некоректный тип ответа')
-  }
-
-  return parsedResponse;
-}
 export async function fetchItem(id: number): Promise<HNItem | null>{
 
   const response = await fetch(`${HN_API_BASE}/item/${id}.json`);
@@ -156,20 +130,6 @@ export async function fetchUser(id: string): Promise<HNUser | null> {
 
   return parsedResponse;
 }
-export async function fetchBestStories() {
-  const response = await fetch(`${HN_API_BASE}/beststories.json`);
 
-  if (!response.ok){
-    throw new Error(`${response.status} ${response.statusText}`);
-  }
-
-  const parsedResponse = await response.json()
-
-  if (!isNumberArray(parsedResponse)){
-    throw new Error('Некоректный тип ответа')
-  }
-
-  return parsedResponse;
-}
 
 
