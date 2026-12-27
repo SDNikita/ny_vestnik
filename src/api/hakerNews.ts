@@ -82,8 +82,6 @@ export async function fetchFeedStories(type: FeedType):Promise<number[]> {
 
   const parsedResponse: unknown = await response.json()
 
-  
-
   if (!isNumberArray(parsedResponse)){
     throw new Error('Некоректный тип ответа')
   }
