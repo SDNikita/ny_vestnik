@@ -1,8 +1,10 @@
+import { Link } from 'react-router-dom';
 
-export default function NotAFound(){
-    return(
-        <main>
-            <h1>404</h1>
-        </main>
-    );
+export default function NotFound() {
+  return (
+    <main>
+      <h1>Страница не найдена</h1>
+      <Link to="/feed/top">Вернуться в ленту</Link>
+    </main>
+  );
 }
