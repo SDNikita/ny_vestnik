@@ -1,10 +1,64 @@
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { fetchItem, type HNItem } from '../../api/hakerNews';
+import NotFound from '../NotAFound/NotAFound'
+
 
 export default function NewsPage(){
     const {id} = useParams();
+    const itemId  = Number(id);
+    const isValidId = /^\d+$/.test(id ?? '') && Number.isSafeInteger(itemId) && itemId > 0;
+
+    const [item, setItem] = useState<HNItem | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(()=>{
+        if(!isValidId) return;
+        let active = true;
+
+        const load = async () => {
+            setIsLoading(true);
+            setError(null);
+
+        try {
+            const result = await fetchItem(itemId);
+            if (active) setItem(result);
+        } catch (err: unknown) {
+            if (active) {
+                setError(err instanceof Error ? err.message : 'Не удалось загрузить новость');
+            }
+        } finally {
+            if (active) setIsLoading(false);
+            }
+        };
+
+        void load();
+        return ()=>{
+            active = false;
+        };
+        
+
+    },[itemId,isValidId]);
+
+    if (!isValidId) return <NotFound />;
+    if (isLoading) return <main><p>Загрузка новости…</p></main>; //потом ззаменить на компонент загрузки
+    if (!item || item.deleted || item.dead) return <NotFound />;
+    if (error) return <main><p role="alert">{error}</p></main>;
+
     return(
         <main>
-            <h1>Новость: {id}</h1>
+            <h1>{item.title ?? 'Публикация'}</h1>
+
+            {item.by &&(
+                <p>
+                    Автор: <Link to={`/user/${encodeURIComponent(item.by)}`}>{item.by}</Link>
+                </p>
+            )}
+            {item.text && <div>{item.text}</div>}
+            {item.url && <p><a href={item.url}>Открыть источник</a></p>}
+
+            <p><Link to="/favorites">Открыть избранное</Link></p>
         </main>
         
     );
