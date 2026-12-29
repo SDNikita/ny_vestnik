@@ -43,8 +43,8 @@ export default function NewsPage(){
 
     if (!isValidId) return <NotFound />;
     if (isLoading) return <main><p>Загрузка новости…</p></main>; //потом ззаменить на компонент загрузки
-    if (!item || item.deleted || item.dead) return <NotFound />;
     if (error) return <main><p role="alert">{error}</p></main>;
+    if (!item || item.deleted || item.dead) return <NotFound />; // заменить
 
     return(
         <main>

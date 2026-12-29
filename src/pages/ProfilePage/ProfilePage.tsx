@@ -40,7 +40,7 @@ export default function ProfilePage(){
     if (!userName) return <NotFound />;
     if (isLoading) return <main><p>Загрузка профиля…</p></main>; // заменить
     if (error) return <main><p role="alert">{error}</p></main>;
-    if (!user) return <NotFound />;
+    if (!user) return <NotFound />; //заменить
     return(
         <main>
             <h1>{user.id}</h1>

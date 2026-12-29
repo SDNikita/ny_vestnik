@@ -42,9 +42,11 @@ export default function FavoritesPage(){
             active = false;
         };
         }, [ids]);
+
     if (isLoading) return <main><p>Загрузка избранного…</p></main>; 
     if (error) return <main><p role="alert">{error}</p></main>;
-    if (!ids) return <NotFound />;
+    if (!ids) return <NotFound />; // заменить 
+
     return(
         <main>
             <h1>Избранное</h1>
