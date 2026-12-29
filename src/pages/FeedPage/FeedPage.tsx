@@ -1,7 +1,6 @@
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from 'react';
-import { fetchFeedStories, type FeedType } from '../../api/hakerNews';
-import NotFound from '../NotAFound/NotAFound';
+import { fetchFeedStories, fetchItem, type FeedType, type HNItem } from '../../api/hakerNews';
 function isFeedType(value: string |  undefined): value is FeedType{
     return value === 'top'|| value === 'new'|| value === 'best';
 }
@@ -9,7 +8,7 @@ function isFeedType(value: string |  undefined): value is FeedType{
 
 export default function FeedPage(){
     const {type} = useParams();
-    const [data, setData] = useState<number[]>([]);
+    const [data, setData] = useState<HNItem[]>([]);
     const [isLoading, setIsLoading] = useState(true); //идет ли загрузка
     const [error, setError] = useState<string | null>(null);
 
@@ -22,8 +21,16 @@ export default function FeedPage(){
             setError(null);
 
         try {
-            const result = await fetchFeedStories(feedType);
-            if (active) setData(result);
+            const ids = await fetchFeedStories(feedType);
+            const firstFiveIds = ids.slice(0, 5);
+
+            const requests = firstFiveIds.map(id => fetchItem(id));
+            const result = await Promise.all(requests);
+            const stories = result.filter(
+                (item): item is HNItem => item !== null && !item.deleted && !item.dead
+            );
+            if (active) setData(stories);
+
         } catch (err: unknown) {
             if (active) {
                 setError(err instanceof Error ? err.message : 'Не удалось загрузить ленту');
@@ -42,15 +49,24 @@ export default function FeedPage(){
 
     if (isLoading) return <main><p>Загрузка профиля…</p></main>; // заменить
     if (error) return <main><p role="alert">{error}</p></main>;
-    if (!data) return <NotFound />;
+    if (!data) return <main><p>В этой ленте пока нет новостей</p></main>;// заменить не нравиться мне эта часть, также сделать и вдугих файлах
     return(
         <main>
         <h1>Лента: {type}</h1>
+        <nav aria-label="Выбор ленты">
+            <Link to="/feed/top">Top</Link>{' '}
+            <Link to="/feed/new">New</Link>{' '}
+            <Link to="/feed/best">Best</Link>
+        </nav>
         <ul>
-            {data.slice(0, 5).map(id => (
-            <li key={id}>{id}</li>
-            ))}
-        </ul>
+        {data.map(story => (
+          <li key={story.id}>
+            <Link to={`/item/${story.id}`}>
+              {story.title ?? `Публикация ${story.id}`}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </main>
     );
 }
