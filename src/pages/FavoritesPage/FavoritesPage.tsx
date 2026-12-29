@@ -4,15 +4,12 @@ import { readFavoritesId, toggleFavorite } from '../../utils/favorites'
 import { fetchItem, type HNItem } from '../../api/hakerNews';
 import NotFound from '../NotAFound/NotAFound';
 
-
-
-
 export default function FavoritesPage(){
     const [ids, setIds] = useState(readFavoritesId);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [items, setItems] = useState<HNItem[]>([]);
-
+    
     useEffect(()=>{
         let active = true;
         const load = async()=>{

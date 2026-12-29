@@ -60,6 +60,7 @@ export default function FeedPage(){
         <main>
         <h1>Лента: {type}</h1>
         <nav aria-label="Выбор ленты">
+            {/* {' '} - убрать когда добавлю стили */}
             <Link to="/feed/top" onClick={() => setPage(1)}>Top</Link>{' '}
             <Link to="/feed/new" onClick={() => setPage(1)}>New</Link>{' '}
             <Link to="/feed/best" onClick={() => setPage(1)}>Best</Link>
