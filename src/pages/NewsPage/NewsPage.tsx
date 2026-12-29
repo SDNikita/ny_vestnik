@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from 'react';
 import { fetchItem, type HNItem } from '../../api/hakerNews';
 import NotFound from '../NotAFound/NotAFound'
-
+import { readFavoritesId, toggleFavorite } from '../../utils/favorites'
 
 export default function NewsPage(){
     const {id} = useParams();
@@ -12,7 +12,7 @@ export default function NewsPage(){
     const [item, setItem] = useState<HNItem | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-
+    const [favoriteIds, setFavoriteIds] = useState(readFavoritesId);
     useEffect(()=>{
         if(!isValidId) return;
         let active = true;
@@ -57,6 +57,9 @@ export default function NewsPage(){
             )}
             {item.text && <div>{item.text}</div>}
             {item.url && <p><a href={item.url}>Открыть источник</a></p>}
+            <button onClick={() => setFavoriteIds(toggleFavorite(item.id))}>
+                {favoriteIds.includes(item.id) ? 'Убрать из избранного' : 'В избранное'}
+            </button>
 
             <p><Link to="/favorites">Открыть избранное</Link></p>
         </main>
