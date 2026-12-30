@@ -1,17 +1,17 @@
 // import style from "./ProfilePage.module.scss"
-import { useParams } from "react-router-dom";
+import { useParams,Link } from "react-router-dom";
 import { useEffect, useState } from 'react';
 import { fetchUser, type HNUser } from '../../api/hakerNews';
 import NotFound from '../NotAFound/NotAFound';
 
 export default function ProfilePage(){
-    const {userName} = useParams();
+    const {username} = useParams();
     const [user, setUser] = useState<HNUser | null>(null);
     const [isLoading, setIsLoading] = useState(true); //идет ли загрузка
     const [error, setError] = useState<string | null>(null);
 
     useEffect(()=>{
-        if(!userName) return;
+        if(!username) return;
         let active = true;
 
         const load = async(name:string)=>{
@@ -30,25 +30,39 @@ export default function ProfilePage(){
                 }
             };
     
-            void load(userName);
+            void load(username);
     
             return () => {
                 active = false;
             };
-            }, [userName]);
+            }, [username]);
 
-    if (!userName) return <NotFound />;
+    if (!username) return <NotFound />;
     if (isLoading) return <main><p>Загрузка профиля…</p></main>; // заменить
     if (error) return <main><p role="alert">{error}</p></main>;
     if (!user) return <NotFound />; //заменить
     return(
         <main>
-            <h1>{user.id}</h1>
-            <p>Карма: {user.karma}</p>
-            <p>Дата регистрации: 
-                {new Date(user.created * 1000).toLocaleDateString('ru-RU')}
-            </p>
-            {user.about && <div>{user.about}</div>}
+            <header>
+                <p>Карточка автора</p>
+                <h1>{user.id}</h1>
+            </header>
+
+            <dl>
+                <dt>Карма</dt>
+                <dd>{user.karma}</dd>
+
+                <dt>На Hacker News с</dt>
+                <dd>{new Date(user.created * 1000).toLocaleDateString('ru-RU')}</dd>
+            </dl>
+            {user.about && (
+            <section>
+                <h2>Об авторе</h2>
+                <p>{user.about}</p>
+            </section>
+            )}
+
+            <Link to="/feed/top">Вернуться в ленту</Link>
         </main>
     );
 }
