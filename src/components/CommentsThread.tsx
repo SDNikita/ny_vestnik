@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchItem, type HNItem } from '../api/hakerNews';
-
+import HnText from './HnText';
 
 type CommentThread ={
     ids: number[];
@@ -58,7 +58,7 @@ export default function CommentsThread({ids}: CommentThread){
                                     {comment.by}
                                 </Link>
                             )}
-                            <p>{comment.text}</p>
+                            {comment.text && <HnText text={comment.text} />}
                         </div>
                     )}
 

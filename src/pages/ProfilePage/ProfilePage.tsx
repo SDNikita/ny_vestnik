@@ -3,6 +3,8 @@ import { useParams,Link } from "react-router-dom";
 import { useEffect, useState } from 'react';
 import { fetchUser, type HNUser } from '../../api/hakerNews';
 import NotFound from '../NotAFound/NotAFound';
+import HnText from '../../components/HnText';
+
 
 export default function ProfilePage(){
     const {username} = useParams();
@@ -58,7 +60,7 @@ export default function ProfilePage(){
             {user.about && (
             <section>
                 <h2>Об авторе</h2>
-                <p>{user.about}</p>
+                <HnText text={user.about} />
             </section>
             )}
 

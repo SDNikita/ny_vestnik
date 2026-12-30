@@ -4,6 +4,7 @@ import { fetchItem, type HNItem } from '../../api/hakerNews';
 import NotFound from '../NotAFound/NotAFound'
 import { readFavoritesId, toggleFavorite } from '../../utils/favorites'
 import CommentThread from '../../components/CommentsThread'
+import HnText from '../../components/HnText';
 
 export default function NewsPage(){
     const {id} = useParams();
@@ -56,7 +57,7 @@ export default function NewsPage(){
                     Автор: <Link to={`/user/${encodeURIComponent(item.by)}`}>{item.by}</Link>
                 </p>
             )}
-            {item.text && <div>{item.text}</div>}
+            {item.text && <HnText text={item.text} />}
             {item.url && <p><a href={item.url}>Открыть источник</a></p>}
             <button onClick={() => setFavoriteIds(toggleFavorite(item.id))}>
                 {favoriteIds.includes(item.id) ? 'Убрать из избранного' : 'В избранное'}
