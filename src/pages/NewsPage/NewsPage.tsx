@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { fetchItem, type HNItem } from '../../api/hakerNews';
 import NotFound from '../NotAFound/NotAFound'
 import { readFavoritesId, toggleFavorite } from '../../utils/favorites'
+import CommentThread from '../../components/CommentsThread'
 
 export default function NewsPage(){
     const {id} = useParams();
@@ -62,7 +63,17 @@ export default function NewsPage(){
             </button>
 
             <p><Link to="/favorites">Открыть избранное</Link></p>
+
+            <section>
+                <h2>Обсуждение</h2>
+                {item.kids && item.kids.length >0 ? (<CommentThread key={item.id} ids={item.kids} />) : (
+                    <p>Комментариев пока нет.</p>
+                    )
+                }
+            </section>
+
         </main>
+        
         
     );
 }
