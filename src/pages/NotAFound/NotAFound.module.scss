@@ -1,0 +1,69 @@
+.page{
+    box-sizing: border-box;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    padding: var(--space-4);
+    background: url('/images/notafound.png') center / 100% 100% no-repeat;
+
+}
+.paper{
+    box-sizing: border-box;
+    width: min(100%, 70rem);
+    text-align: center;
+    padding:var(--space-6), var(--space-4);
+}
+
+.masthead {
+  margin-top: 0;
+  border-bottom: 4px double currentColor;
+  font-family: 'Times New Roman', serif;
+  font-size: var(--font-size-big);
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+.message {
+  display: block;
+  font-size: var(--font-size-big);
+  line-height: 1.05;
+}
+
+.homeLink {
+  align-self: start;
+  margin-top:var(--space-8);
+  color: var(--color-accent);
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  line-height: 1.2;
+  text-underline-offset: var(--space-1);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: var(--space-4);
+  font-size: var(--font-size-body);
+
+  &::before,
+  &::after {
+    content: '';
+    width: 24%;
+    height: 1px;
+    background-color: currentColor;
+  }
+}
+
+.code {
+  display: block;
+  font-size: 256px;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 0.86;
+}
+

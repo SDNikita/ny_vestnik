@@ -19,9 +19,39 @@
     --font-size-h5: 16px;
     --font-size-h6: 14px;
 
+    --font-size-body: 16px;
+    --font-size-body-small: 14px;
+    --font-size-label: 14px;
+    --font-size-action: 14px;
+    --font-size-big:64px;
+
     // radius
     --radius-sm: 10px;
     --radius-md: 14px;
     --radius-lg: 18px;
     --radius-xl: 24px;
+
+
+    --color-paper: #dfc9aa;
+    --color-ink: #1b1712;
+    --color-accent: #8c281c;
+    --color-ground: #181716;
+
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
 }
