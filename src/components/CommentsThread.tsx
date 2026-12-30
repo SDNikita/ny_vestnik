@@ -9,6 +9,7 @@ type CommentThread ={
 
 export default function CommentsThread({ids}: CommentThread){
     const [comments, setComment] = useState<HNItem[]>([]);
+    const [expandedIds, setExpandedIds] = useState<number[]>([]); //для комментариев
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
@@ -62,7 +63,22 @@ export default function CommentsThread({ids}: CommentThread){
                     )}
 
                     {comment.kids && comment.kids.length > 0 &&(
-                        <CommentsThread ids={comment.kids}/>
+                        <div>
+                            {/* Потом переделать мне не нравиться как это реализовано */}
+                            <button 
+                                type="button"
+                                aria-expanded={expandedIds.includes(comment.id)}
+                                onClick={() => {
+                                    setExpandedIds(current =>current.includes(comment.id) ? current.filter(id => id !== comment.id): [...current, comment.id]);
+                                }}
+                            >
+                                {expandedIds.includes(comment.id)? 'Скрыть ответы': `Показать ответы (${comment.kids.length})`}
+                            </button>
+
+                            {expandedIds.includes(comment.id) && (
+                            <CommentsThread ids={comment.kids} />
+                            )}
+                        </div>
                     )}
                 </li>
             ))}
