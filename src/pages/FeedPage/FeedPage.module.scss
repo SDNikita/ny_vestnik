@@ -1,0 +1,107 @@
+.layout{
+    display:grid;
+    grid-template-columns: 220px minmax(0,1fr);
+    min-height: 100svh;
+    
+
+    background-color: var(--color-bg);
+    font-family: var(--font-ui);
+    color: var(--color-text);
+}
+
+.feedHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-2);
+    border-bottom: 10px solid var(--color-accent);
+}
+.sidebar{
+    // background: var(--color-panel);
+    padding: var(--space-4);
+    border-inline-end: 2px solid var(--color-line);
+}
+.brand{
+    color: var(--color-accent);
+    font-size: var(--font-size-h1);
+    font-weight: 700;
+    text-decoration: none;
+}
+.nav{
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-6); 
+    
+    a{
+        display: flex;
+        align-items: center;
+        gap:var(--space-3);
+        padding: var(--space-2) var(--space-3);
+        font-weight: 600;
+        color: var(--color-accent);
+        text-decoration: none;
+    }
+    a[aria-current='page'] {
+        border-radius: var(--radius-sm);
+        background: var(--color-highlight);
+        color: var(--color-bg);
+    }
+}
+
+.content {
+    padding: var(--space-4);
+    min-width: 0;
+    
+
+    h1 {
+        margin-top: 0;
+    }
+}
+.news{
+    list-style: none;
+
+    a{
+        list-style: none;
+        color: var(--color-text);
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--color-accent);
+            text-decoration: underline;
+
+        }
+    }
+
+}
+
+.pagination {
+    margin-top: var(--space-4);
+
+    :global(.MuiPagination-ul) {
+        justify-content: center;
+    }
+
+    :global(.MuiPaginationItem-root) {
+        color: var(--color-accent);
+        font-family: inherit;
+
+        &:hover {
+            background-color: var(--color-hover);
+        }
+
+        &:global(.Mui-selected),
+        &:global(.Mui-selected):hover {
+            color: var(--color-bg);
+            background-color: var(--color-highlight);
+        }
+
+        &:global(.Mui-focusVisible) {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+    }
+}
+@media (max-width: 640px) {
+  
+}
