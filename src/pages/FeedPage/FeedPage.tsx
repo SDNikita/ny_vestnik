@@ -10,15 +10,15 @@ function isFeedType(value: string |  undefined): value is FeedType{
     return value === 'top'|| value === 'new'|| value === 'best';
 }
 
-const STORIES_PER_PAGE = 7;
+const STORIES_PER_PAGE = 7; 
 
 export default function FeedPage(){
-    const {type} = useParams();
+    const {type} = useParams(); //категория
     const [data, setData] = useState<HNItem[]>([]);
     // const [isLoading, setIsLoading] = useState(true); //идет ли загрузка
     const [error, setError] = useState<string | null>(null);
-    const [page, setPage] = useState(1);
-    const [refreshCount, setRefreshCount] = useState(0);
+    const [page, setPage] = useState(1);//количество порций новостей
+    const [refreshCount, setRefreshCount] = useState(0); //счётчик для обновления
     
 
     useEffect(() => {
@@ -34,11 +34,11 @@ export default function FeedPage(){
             if (!active) return;
 
 
-            const visibleIds = ids.slice(0, page * STORIES_PER_PAGE);
+            const visibleIds = ids.slice(0, page * STORIES_PER_PAGE); // отображение новостей
             const requests = visibleIds.map(id => fetchItem(id));
             const result = await Promise.all(requests);
             const stories = result.filter(
-                (item): item is HNItem => item !== null && !item.deleted && !item.dead
+                (item): item is HNItem => item !== null && !item.deleted && !item.dead //проверка ну существование
             );
             if (active) setData(stories);
 
