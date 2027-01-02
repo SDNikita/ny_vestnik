@@ -54,7 +54,16 @@ export default function NewsRow({ story }: { story: HNItem }){
                             {story.by}
                         </Link>
                     )}
-                    {domain && <span>{domain}</span>}
+                    {domain && story.url && (
+                        <a
+                            className={styles.newsDomain}
+                            href={story.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {domain}
+                        </a>
+                    )}
                     
                     {publishedAt && (
                         <span>{publishedAt.toLocaleDateString('ru-RU')}</span>
