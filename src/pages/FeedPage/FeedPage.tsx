@@ -2,6 +2,7 @@ import { useParams,NavLink, Link } from "react-router-dom";
 import { useEffect, useState } from 'react';
 import styles from './FeedPage.module.scss';
 import Button from '@mui/material/Button';
+import NewsRow from "../../components/NewsRow/NewsRow";
 import {BookmarkSimpleIcon, HouseIcon,RssSimpleIcon,StarIcon,ArrowClockwiseIcon} from '@phosphor-icons/react'
 import { fetchFeedStories, fetchItem, type FeedType, type HNItem } from '../../api/hakerNews';
 
@@ -9,7 +10,7 @@ function isFeedType(value: string |  undefined): value is FeedType{
     return value === 'top'|| value === 'new'|| value === 'best';
 }
 
-const STORIES_PER_PAGE = 20;
+const STORIES_PER_PAGE = 7;
 
 export default function FeedPage(){
     const {type} = useParams();
@@ -101,14 +102,10 @@ export default function FeedPage(){
                 </header>
 
                 <ul className={styles.news}>
-                    {data.map(story => (
-                    <li key={story.id}>
-                        <Link to={`/item/${story.id}`}>
-                        {story.title ?? `Публикация ${story.id}`}
-                        </Link>
-                    </li>
+                    {data.map(story=>(
+                        <NewsRow key = {story.id} story={story}/>
                     ))}
-                </ul>    
+                </ul>
             </section>
             
             
