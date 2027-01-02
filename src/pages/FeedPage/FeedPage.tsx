@@ -19,6 +19,7 @@ export default function FeedPage(){
     const [error, setError] = useState<string | null>(null);
     const [page, setPage] = useState(1);
     const [refreshCount, setRefreshCount] = useState(0);
+    
 
     useEffect(() => {
         if (!isFeedType(type)) return;
@@ -33,9 +34,8 @@ export default function FeedPage(){
             if (!active) return;
 
 
-            const start = (page - 1) * STORIES_PER_PAGE;
-            const pageIds = ids.slice(start, start + STORIES_PER_PAGE);
-            const requests = pageIds.map(id => fetchItem(id));
+            const visibleIds = ids.slice(0, page * STORIES_PER_PAGE);
+            const requests = visibleIds.map(id => fetchItem(id));
             const result = await Promise.all(requests);
             const stories = result.filter(
                 (item): item is HNItem => item !== null && !item.deleted && !item.dead
@@ -95,7 +95,10 @@ export default function FeedPage(){
                     <Button
                         className={styles.refreshButton}
                         type = 'button'
-                        onClick={()=>setRefreshCount(count=>count+1)}>
+                        onClick={()=>{
+                            setRefreshCount(count=>count+1);
+                            setPage(1);
+                        }}>
                             <ArrowClockwiseIcon size={20} aria-hidden="true" weight="bold" />
                             Обновить
                     </Button>
@@ -106,6 +109,15 @@ export default function FeedPage(){
                         <NewsRow key = {story.id} story={story}/>
                     ))}
                 </ul>
+                <div className={styles.loadMore}>
+                    <Button
+                        type="button"
+                        onClick={() => setPage(current => current + 1)}
+                        className={styles.buttonNewsMore}>
+                        Показать ещё
+                    </Button>
+                </div>
+                
             </section>
             
             
