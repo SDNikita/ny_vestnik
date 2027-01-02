@@ -14,7 +14,24 @@
     align-items: center;
     justify-content: space-between;
     padding-bottom: var(--space-2);
-    border-bottom: 10px solid var(--color-accent);
+    border-bottom: 2px solid var(--color-line);
+    > h1 {
+        margin: 0;
+    }
+}
+.refreshButton:global(.MuiButton-root) {
+    gap: var(--space-2);
+    color: var(--color-accent);
+    font-family: var(--font-ui);
+    font-size: var(--font-size-h2);
+    font-weight: 700;
+    text-transform: none;
+
+    &:hover {
+        background-color: var(--color-highlight);
+        color: var(--color-bg);
+
+    }
 }
 .sidebar{
     // background: var(--color-panel);

@@ -1,8 +1,8 @@
 import { useParams,NavLink, Link } from "react-router-dom";
 import { useEffect, useState } from 'react';
 import styles from './FeedPage.module.scss';
-import Pagination from '@mui/material/Pagination';
-import {BookmarkSimpleIcon, HouseIcon,RssSimpleIcon,StarIcon} from '@phosphor-icons/react'
+import Button from '@mui/material/Button';
+import {BookmarkSimpleIcon, HouseIcon,RssSimpleIcon,StarIcon,ArrowClockwiseIcon} from '@phosphor-icons/react'
 import { fetchFeedStories, fetchItem, type FeedType, type HNItem } from '../../api/hakerNews';
 
 function isFeedType(value: string |  undefined): value is FeedType{
@@ -14,24 +14,23 @@ const STORIES_PER_PAGE = 20;
 export default function FeedPage(){
     const {type} = useParams();
     const [data, setData] = useState<HNItem[]>([]);
-    const [isLoading, setIsLoading] = useState(true); //идет ли загрузка
+    // const [isLoading, setIsLoading] = useState(true); //идет ли загрузка
     const [error, setError] = useState<string | null>(null);
     const [page, setPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(0);
+    const [refreshCount, setRefreshCount] = useState(0);
 
     useEffect(() => {
         if (!isFeedType(type)) return;
         let active = true;
 
         const load = async (feedType: FeedType) => {
-            setIsLoading(true);
+            // setIsLoading(true);
             setError(null);
 
         try {
             const ids = await fetchFeedStories(feedType);
             if (!active) return;
 
-            setTotalPages(Math.ceil(ids.length / STORIES_PER_PAGE));
 
             const start = (page - 1) * STORIES_PER_PAGE;
             const pageIds = ids.slice(start, start + STORIES_PER_PAGE);
@@ -46,9 +45,7 @@ export default function FeedPage(){
             if (active) {
                 setError(err instanceof Error ? err.message : 'Не удалось загрузить ленту');
             }
-        } finally {
-            if (active) setIsLoading(false);
-            }
+        } 
         };
 
         void load(type);
@@ -56,9 +53,9 @@ export default function FeedPage(){
         return () => {
             active = false;
         };
-        }, [type,page]);
+        }, [type,page,refreshCount]);
 
-    if (isLoading) return <main><p>Загрузка профиля…</p></main>; // заменить
+    // if (isLoading) return <main><p>Загрузка профиля…</p></main>; // заменить
     if (error) return <main><p role="alert">{error}</p></main>;
     if (!data) return <main><p>В этой ленте пока нет новостей</p></main>;// заменить не нравиться мне эта часть, также сделать и вдугих файлах
 
@@ -92,9 +89,15 @@ export default function FeedPage(){
             
             <section className={styles.content}>
 
-                <header className="feedHeader">
+                <header className={styles.feedHeader}>
                     <h1 className={styles.brand}>{type === "new" ? 'Новое': type === "top" ? 'Главная': 'Лучшее'}</h1>
-
+                    <Button
+                        className={styles.refreshButton}
+                        type = 'button'
+                        onClick={()=>setRefreshCount(count=>count+1)}>
+                            <ArrowClockwiseIcon size={20} aria-hidden="true" weight="bold" />
+                            Обновить
+                    </Button>
                 </header>
 
                 <ul className={styles.news}>
@@ -105,21 +108,7 @@ export default function FeedPage(){
                         </Link>
                     </li>
                     ))}
-                </ul>
-                {/* в мобильной версии заменить на кнопку еще */}
-                {totalPages > 1 && (
-                    <Pagination
-                        aria-label="Полосы газеты"
-                        count={totalPages}
-                        page={page}
-                        onChange={(_, nextPage) => setPage(nextPage)}
-                        className={styles.pagination}
-                        size = "small"
-                        shape="rounded"
-                        siblingCount={0}
-                        
-                    />
-                    )}
+                </ul>    
             </section>
             
             
